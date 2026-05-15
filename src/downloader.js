@@ -5,8 +5,27 @@ const https = require("https");
 
 // ─── Caminhos fixos ───────────────────────────────────────────────────────────
 
+const { execSync } = require("child_process");
+
 const YTDLP = "yt-dlp";
-const FFMPEG = "C:\\Users\\vitor\\Downloads\\ffmpeg-8.1-essentials_build\\ffmpeg-8.1-essentials_build\\bin\\ffmpeg.exe";
+
+function findFfmpeg() {
+  try {
+    // Tenta achar no PATH via where (Windows) ou which (Linux/Mac)
+    const cmd = process.platform === "win32" ? "where ffmpeg" : "which ffmpeg";
+    const result = execSync(cmd, { shell: true }).toString().trim().split("\n")[0];
+    if (result) return result.trim();
+  } catch {}
+  throw new Error(
+    "ffmpeg não encontrado!\n" +
+    "Windows: baixe em https://ffmpeg.org/download.html e adicione ao PATH\n" +
+    "Linux: sudo apt install ffmpeg\n" +
+    "Mac: brew install ffmpeg"
+  );
+}
+
+const FFMPEG = findFfmpeg();
+console.log("✅ ffmpeg:", FFMPEG);
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
