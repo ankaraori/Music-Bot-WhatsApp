@@ -28,8 +28,6 @@ brew install ffmpeg
 ## Instalação
 
 ```bash
-# Clone ou extraia o projeto
-cd music-bot
 
 # Instale as dependências Node
 npm install
